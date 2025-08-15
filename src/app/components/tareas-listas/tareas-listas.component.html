@@ -1,0 +1,53 @@
+<div class="container">
+  <h2>Listado de Tareas</h2>
+  <a class="btn btn-primary mb-3" routerLink="/tareas/add">Crear Tarea</a>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título de la tarea</th>
+        <th>Fecha límite</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of tareas">
+        <th scope="row">{{c.id}}</th>
+        <td>{{c.tituloTarea}}</td>
+        <td>{{c.fechaLimite}}</td>
+        <td>
+          <button class="btn btn-warning me-2" (click)="editarTarea(c)">Editar</button>
+          <button class="btn btn-danger" (click)="deleteTareas(c.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Editar Tarea</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+    <div class="modal-body" *ngIf="tareaSeleccionada">
+     <form>
+     <div class="mb-3">
+      <label for="titulo" class="form-label">Título</label>
+      <input type="text" class="form-control" [(ngModel)]="tareaSeleccionada.tituloTarea" name="titulo">
+     </div>
+     <div class="mb-3">
+       <label for="fecha" class="form-label">Fecha límite</label>
+       <input type="date" class="form-control" [(ngModel)]="tareaSeleccionada.fechaLimite" name="fecha">
+      </div>
+     </form>
+    </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" (click)="guardarCambios()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
